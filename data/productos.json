@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "categoria": "Etiquetas",
+    "nombre": "Pack de etiquetas personalizadas, 100 etiquetas de 7x4 cm",
+    "precio": 16700,
+    "imagenes": ["assets/img/etiquetas/eti.jpg", "assets/img/etiquetas/eti2.jpg"]
+  },
+  {
+    "id": 2,
+    "categoria": "Joyería",
+    "nombre": "Kit de exhibicion para joyeria incluye: -16 porta aritos de 4x4 cm -15 porta pulseras de 8x6 cm -15 porta collares de 10x8 cm",
+    "precio": 12500,
+    "imagenes": ["assets/img/joyeria/joy.jpg"]
+  },
+  {
+    "id": 3,
+    "categoria": "Kit Emprendedor",
+    "nombre": "KIT EMPRENDEDOR incluye: -30 cierres de bolsas adhesivas (9 x 4 ) cm -60 etiquetas adhesivas (4 x 4) cm -36 tarjetas promocionales (6,5 x 8) cm -28 tarjetas de agradecimiento (8 x 5) cm -28 tarjetas dedicatorias (8 x 5) cm. Pedido completamente personalizado.",
+    "precio": 22500,
+    "imagenes": ["assets/img/kits/kit.jpg"]
+  },
+  {
+    "id": 4,
+    "categoria": "Polaroids",
+    "nombre": "Foto estilo Polaroid",
+    "precio": 300,
+    "imagenes": ["assets/img/polaroids/pola.jpg", "assets/img/polaroids/pola2.jpg"]
+  },
+  {
+    "id": 5,
+    "categoria": "Stickers",
+    "nombre": "30 stickers poliláser 5x5 cm (resistentes al agua y a las temperaturas), 100% personalizados. Ideales para tu termo!. Promo del mes de Agosto",
+    "precio": 12500,
+    "imagenes": ["assets/img/stickers/stik.jpg", "assets/img/stickers/stik2.jpg", "assets/img/stickers/stik3.jpg"]
+  },
+  {
+    "id": 6,
+    "categoria": "Tarjetas",
+    "nombre": "Tarjetas personalizadas, 30 tarjetas personalizadas de 8x5 cm",
+    "precio": 6500,
+    "imagenes": ["assets/img/tarjetas/tarj.jpg", "assets/img/tarjetas/tarj2.jpg"]
+  },
+  {
+    "id": 7,
+    "categoria": "Volantes",
+    "nombre": "Volantes personalizados, 16 volantes de 10x7 cm",
+    "precio": 7000,
+    "imagenes": ["assets/img/volantes/vol.jpg", "assets/img/volantes/vol2.jpg"]
+  }
+]
+

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - Polapopp</title>
+
+  <link rel="icon" href="assets/img/logo/logo.jpg" type="image/png">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+  <header>
+  <nav class="navbar">
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="login.html">Login</a>
+  </nav>
+
+  <a href="index.html">
+  <img src="assets/img/logo/logo.jpg" alt="Logo Polapopp" class="logo">
+</a>
+
+  <h1>Nuestros Productos</h1>
+
+  </header>
+
+
+  <main>
+  <button class="btn-volver" onclick="history.back()">⬅ Volver</button>
+  <section class="productos">
+    <div id="productos" class="galeria"></div>
+  </section>
+</main>
+
+
+  <footer>
+    <p>© 2025 Polapopp - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+  async function cargarProductos() {
+    try {
+      const res = await fetch("data/productos.json");
+      const productos = await res.json();
+
+      const contenedor = document.getElementById("productos");
+      contenedor.innerHTML = "";
+
+      productos.forEach(prod => {
+        contenedor.innerHTML += `
+          <div class="item">
+            <img src="${prod.imagenes[0]}" alt="${prod.nombre}">
+            <h3>${prod.nombre}</h3>
+            <p class="categoria">${prod.categoria}</p>
+            <p class="precio"><strong>$${prod.precio}</strong></p>
+            <button onclick='agregarCarrito(${JSON.stringify(prod)})'>Agregar al carrito</button>
+          </div>
+        `;
+      });
+    } catch (error) {
+      console.error("Error al cargar productos:", error);
+    }
+  }
+
+  function agregarCarrito(producto) {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    carrito.push(producto);
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    alert(`${producto.nombre} agregado al carrito`);
+  }
+
+  cargarProductos();
+</script>
+</body>
+</html>
+
+

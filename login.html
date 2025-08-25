@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="assets/img/logo/logo.jpg" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Polapopp</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">
+  <img src="assets/img/logo/logo.jpg" alt="Logo Polapopp" class="logo">
+</a>
+
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="productos.html">Productos</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Iniciar sesión</h1>
+    <form id="form-login">
+      <input id="email" type="email" placeholder="Correo electrónico" required>
+      <input id="password" type="password" placeholder="Contraseña" required>
+      <button type="submit">Ingresar</button>
+    </form>
+    <p>¿No tenés cuenta? <a href="registro.html">Registrate</a></p>
+    <div id="mensaje-error" style="color:red;"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Polapopp - Todos los derechos reservados</p>
+  </footer>
+
+  <script type="module">
+    import { auth } from "./assets/js/firebaseConfig.js";
+    import { signInWithEmailAndPassword } 
+      from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    const form = document.getElementById("form-login");
+    const errorDiv = document.getElementById("mensaje-error");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, pass);
+        alert("Bienvenido/a " + userCredential.user.email);
+        window.location.href = "index.html";
+      } catch (error) {
+        errorDiv.textContent = "Error: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>

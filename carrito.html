@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="assets/img/logo/logo.jpg" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito - Polapopp</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">
+  <img src="assets/img/logo/logo.jpg" alt="Logo Polapopp" class="logo">
+</a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="productos.html">Productos</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Tu carrito</h1>
+    <div id="items-carrito"></div>
+    <p>Total: <span id="total">$0</span></p>
+    <a href="checkout.html"><button>Concretar compra</button></a>
+  </main>
+
+  <footer>
+    <p>© 2025 Polapopp - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+  function mostrarCarrito() {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    let contenedor = document.getElementById("items-carrito");
+    let total = 0;
+
+    contenedor.innerHTML = "";
+
+    if (carrito.length === 0) {
+      contenedor.innerHTML = "<p>Tu carrito está vacío</p>";
+    } else {
+      carrito.forEach(prod => {
+        contenedor.innerHTML +=`
+          <div class="item-carrito">
+            <img src="${prod.imagenes[0]}" alt="${prod.nombre}" width="80">
+            <p>${prod.nombre}</p>
+            <p>$${prod.precio}</p>
+          </div>
+        `;
+        total += prod.precio;
+      });
+    }
+    document.getElementById("total").textContent = `$${total}`;
+  }
+  mostrarCarrito();
+</script>
+
+</body>
+</html>
